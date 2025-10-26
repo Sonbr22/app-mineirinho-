@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Controle Financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0A66C2" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Controle de Gastos</h1>
+  </header>
+
+  <main id="views">
+    <section id="tab-expenses" class="view active" aria-labelledby="tab-expenses-btn">
+      <div class="summary">
+        <div class="card">
+          <span class="material-icons-round">account_balance_wallet</span>
+          <div>
+            <p class="label">Gasto Total</p>
+            <p class="value" id="sum-total">R$ 0,00</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="material-icons-round">paid</span>
+          <div>
+            <p class="label">Total Pago</p>
+            <p class="value" id="sum-paid">R$ 0,00</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="material-icons-round">calendar_month</span>
+          <div>
+            <p class="label">Pago neste mês</p>
+            <p class="value" id="sum-month">R$ 0,00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="list" id="debts-list" aria-live="polite"></div>
+
+      <button id="fab-add-debt" class="fab" aria-label="Adicionar dívida">
+        <span class="material-icons-round">add</span>
+      </button>
+    </section>
+
+    <section id="tab-extras" class="view" aria-labelledby="tab-extras-btn">
+      <div class="extras-header">
+        <button id="btn-open-add-extra" class="btn primary">
+          <span class="material-icons-round">add_circle</span>
+          Adicionar Extra
+        </button>
+      </div>
+      <div class="list" id="extras-list" aria-live="polite"></div>
+      <div class="extras-total">
+        <span>Total dos extras</span>
+        <strong id="extras-grand-total">R$ 0,00</strong>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Navegação principal">
+    <button id="tab-expenses-btn" role="tab" aria-selected="true" aria-controls="tab-expenses">
+      <span class="material-icons-round">receipt_long</span>
+      <span>Controle de Gastos</span>
+    </button>
+    <button id="tab-extras-btn" role="tab" aria-selected="false" aria-controls="tab-extras">
+      <span class="material-icons-round">work</span>
+      <span>Extras do Trabalho</span>
+    </button>
+  </nav>
+
+  <div id="modal-backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <dialog id="modal-add-debt" class="modal">
+    <form method="dialog" class="modal-content">
+      <h3>Adicionar Dívida</h3>
+      <label>Nome da dívida
+        <input id="add-debt-name" type="text" placeholder="Ex: Cartão" required />
+      </label>
+      <label>Valor total
+        <input id="add-debt-total" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn primary">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-edit-debt" class="modal">
+    <form method="dialog" class="modal-content">
+      <h3>Editar Dívida</h3>
+      <label>Nome
+        <input id="edit-debt-name" type="text" required />
+      </label>
+      <label>Valor total
+        <input id="edit-debt-total" type="number" inputmode="decimal" step="0.01" min="0" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-add-payment" class="modal">
+    <form method="dialog" class="modal-content">
+      <h3>Adicionar Pagamento</h3>
+      <label>Valor pago
+        <input id="payment-amount" type="number" inputmode="decimal" step="0.01" min="0.01" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn primary">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-add-extra" class="modal">
+    <form method="dialog" class="modal-content">
+      <h3>Adicionar Extra</h3>
+      <label>Nome do extra
+        <input id="add-extra-name" type="text" placeholder="Ex: Mini-extra" required />
+      </label>
+      <label>Valor unitário
+        <input id="add-extra-unit" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn primary">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "idb-keyval": "https://cdn.jsdelivr.net/npm/idb-keyval@6/dist/esm/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
